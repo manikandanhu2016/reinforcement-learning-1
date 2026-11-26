@@ -1,0 +1,19 @@
+# ==========================================================
+# requirements.txt
+# ----------------------------------------------------------
+# Description:
+#   Python dependencies (Python 3.10). The paper runs used
+#   torch 2.3.0 with CUDA 12.1; install the CUDA build of torch
+#   first (see docs/INSTALL.md), then: pip install -r requirements.txt
+#   The CARLA 0.9.16 client is NOT on PyPI: install the wheel
+#   shipped with the simulator, CARLA_0.9.16/PythonAPI/carla/dist/.
+# ==========================================================
+# training and environment
+torch>=2.1
+numpy>=1.24,<2.0
+gymnasium>=0.29
+pygame>=2.5
+opencv-python>=4.8
+tensorboard>=2.14
+# offline tests
+pytest>=7.4

@@ -1,0 +1,33 @@
+# ==========================================================
+# queues/ablations.txt - DQL-E ablations (paper Section VI)
+# ----------------------------------------------------------
+# Description:
+#   Four DQL-E variants x seeds 0, 1, 2 with the same settings
+#   as the main runs (150k steps, action map acc2):
+#     dqle_nodistill   - without Q-selected distillation
+#     dqle_noalpha     - without the dispersion term (alpha = 0)
+#     dqle_eta0.1      - eta_end = 0.1   (main runs use 1.0)
+#     dqle_eta0.001    - eta_end = 0.001
+#   The full DQL-E reference runs come from queues/main.txt.
+#   Measured: about 1.3 h per run (RTX 4050 Laptop GPU).
+#   Run:
+#     python tools/run_queue.py queues/ablations.txt --runs runs --carla-flags=-vulkan --quality Medium
+# ==========================================================
+
+# ---- seed 0 ----
+--agent dqle_nodistill --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqle_noalpha   --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqle --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000 --set eta_end=0.1 --name dqle_eta0.1_s0
+--agent dqle --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000 --set eta_end=0.001 --name dqle_eta0.001_s0
+
+# ---- seed 1 ----
+--agent dqle_nodistill --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqle_noalpha   --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqle --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000 --set eta_end=0.1 --name dqle_eta0.1_s1
+--agent dqle --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000 --set eta_end=0.001 --name dqle_eta0.001_s1
+
+# ---- seed 2 ----
+--agent dqle_nodistill --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqle_noalpha   --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqle --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000 --set eta_end=0.1 --name dqle_eta0.1_s2
+--agent dqle --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000 --set eta_end=0.001 --name dqle_eta0.001_s2

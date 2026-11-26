@@ -1,0 +1,21 @@
+# ==========================================================
+# environment.yml
+# ----------------------------------------------------------
+# Description:
+#   Conda environment used for the paper (name: diffusioncarla).
+#     conda env create -f environment.yml
+#   Then install the CARLA client wheel and this package
+#   (see docs/INSTALL.md).
+# ==========================================================
+name: diffusioncarla
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.3.0
+      - -r requirements.txt

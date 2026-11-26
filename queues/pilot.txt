@@ -1,0 +1,14 @@
+# ==========================================================
+# queues/pilot.txt - development pilot (seed 99, disclosed in
+# the paper as the tuning seed; NOT one of the reported seeds)
+# 300k env steps each: checks that learning works in CARLA with
+# the new reward/curriculum before the main queue is fixed.
+#
+# Action mapping: acc2 (recommended, see MORNING.md step 7).
+# To use the first submission's 3-D mapping instead, delete
+# "--action-map acc2" from BOTH lines (all runs must match).
+#
+# Run:  python tools/run_queue.py queues/pilot.txt --runs runs_pilot
+# ==========================================================
+--agent dqle --seed 99 --steps 300000 --action-map acc2
+--agent sac  --seed 99 --steps 300000 --action-map acc2

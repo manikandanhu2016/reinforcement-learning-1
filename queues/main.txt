@@ -1,0 +1,43 @@
+# ==========================================================
+# queues/main.txt - main comparison (paper Section V)
+# ----------------------------------------------------------
+# Description:
+#   Seven methods x seeds 0, 1, 2, each trained for 150k
+#   environment steps with action map acc2 and the shared
+#   harness defaults (10k random warm-up, 1 update per 2 env
+#   steps, 500k replay buffer, density/traffic-light
+#   curriculum by budget fraction). These are the exact
+#   commands recorded in runs/<name>/config.json for the paper.
+#   Ordered seed by seed so a complete comparison exists early.
+#   Measured: 1.1-1.3 h per diffusion run, 0.9-1.0 h per
+#   SAC/TD3/PPO run (RTX 4050 Laptop GPU, windowed CARLA).
+#   Run:
+#     python tools/run_queue.py queues/main.txt --runs runs --carla-flags=-vulkan --quality Medium
+# ==========================================================
+
+# ---- seed 0 ----
+--agent dqle  --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqlv  --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dacer --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent qvpo  --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent sac   --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent td3   --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent ppo   --seed 0 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+
+# ---- seed 1 ----
+--agent dqle  --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqlv  --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dacer --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent qvpo  --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent sac   --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent td3   --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent ppo   --seed 1 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+
+# ---- seed 2 ----
+--agent dqle  --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dqlv  --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent dacer --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent qvpo  --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent sac   --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent td3   --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000
+--agent ppo   --seed 2 --steps 150000 --action-map acc2 --keep-buffer --snapshot-every 25000

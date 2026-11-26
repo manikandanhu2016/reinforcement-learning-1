@@ -1,0 +1,15 @@
+# ==========================================================
+# queues/smoke.txt - real-CARLA smoke test of every agent
+# 3000 env steps each (~2-4 min each). Uses short pre-training
+# / entropy intervals only so every code path runs once.
+# Run:  python tools/run_queue.py queues/smoke.txt --runs runs_smoke --keep-carla
+# ==========================================================
+--agent dqle  --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500 --set pretrain_updates=200 eta_ramp=500
+--agent dqlv  --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500 --set pretrain_updates=200 eta_ramp=500
+--agent dacer --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500 --set ent_every=300
+--agent qvpo  --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500
+--agent sac   --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500
+--agent td3   --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500
+--agent ppo   --seed 99 --steps 3000 --ckpt-every 1500
+# same SAC run with the 2-D longitudinal action mapping (see MORNING.md, step 7)
+--agent sac   --seed 99 --steps 3000 --warmup 1000 --ckpt-every 1500 --action-map acc2 --name sac_acc2_s99
